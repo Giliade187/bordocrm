@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservar — Passeios.com</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#14202b;--mut:#68737d;--line:#e3ddd0;--nav:#0d1822;--brass:#c19a4b;--sea:#0e6e7e;--ok:#1c7c4d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{background:linear-gradient(160deg,#0d1822,#0e4a57);color:#fff;padding:44px 20px 34px;text-align:center}
+.logo{font-size:30px;letter-spacing:.34em;font-weight:800}.logo b{color:#e6c87a;letter-spacing:.1em;font-size:17px;vertical-align:super}
+.hero h1{font-family:Georgia,serif;font-weight:600;font-size:34px;margin:14px 0 6px}.hero p{color:#c7d8e0;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.boat{border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff}
+.boat.on{border-color:var(--brass);box-shadow:0 0 0 3px rgba(193,154,75,.25)}
+.img{height:110px;border-radius:10px;position:relative;background:linear-gradient(180deg,#bfe0ea,#7fb8c9 45%,#0e6e7e 46%,#0a5462)}
+.img.van{background:linear-gradient(180deg,#dfe9ee,#b9cdd6 55%,#5b6b74 56%,#46545c)}
+.img svg{position:absolute;bottom:12px;left:50%;transform:translateX(-50%)}
+.img span{position:absolute;top:7px;left:7px;background:rgba(13,24,34,.75);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+label{font-size:12px;color:var(--mut);font-weight:700;display:block;margin:12px 0 4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+.slots{display:flex;gap:8px;flex-wrap:wrap}.slot{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;cursor:pointer;font-weight:700}
+.slot.on{background:var(--nav);color:#fff}.slot.busy{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.btn{background:var(--brass);color:#171106;border:0;border-radius:11px;padding:14px 22px;font-weight:800;cursor:pointer;font-size:16px;width:100%}
+.btn:disabled{opacity:.5}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);width:auto;padding:8px 14px;font-size:14px}
+.mut{color:var(--mut)}.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid var(--line)}
+.total{font-size:19px;font-weight:800}.code{font-size:30px;font-weight:800;letter-spacing:.08em;color:var(--sea)}
+footer{text-align:center;color:var(--mut);padding:24px;font-size:13px}
+</style></head><body>
+<header class="hero"><div class="logo">BORDO<b>CRM</b></div>
+<h1>Passeios.com</h1><p>Escolha o barco, o dia e o horário. Seguramos por 2 horas com sinal de 30%.</p></header>
+<div class="wrap" id="app"></div>
+<footer>Passeios.com · Reserva online (modo de teste — sem pagamento real, sinal combinado no WhatsApp)</footer>
+<script>
+"use strict";
+const BRL=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BOATS=[
+ {id:"b1",name:"Lancha Sereia",type:"Lancha",cap:12,pkgs:[["Passeio 2h",650],["Meio dia 4h",1100],["Dia inteiro 8h",1900]]},
+ {id:"b2",name:"Lancha Netuno",type:"Lancha",cap:16,pkgs:[["Passeio 2h",850],["Pôr do sol 2h",950],["Dia inteiro 8h",2400]]},
+ {id:"b3",name:"Jet Ski",type:"Jet Ski",cap:2,pkgs:[["30 min",250],["1 hora",420]]},
+ {id:"b5",name:"Van de translado",type:"Van",cap:15,pkgs:[["Ida",250],["Volta",250],["Dia inteiro",800]]}];
+const EXTRAS=[["Kit aniversário",120],["Cooler com gelo e bebidas",90],["Fotógrafo a bordo",300],["Churrasco a bordo",450]];
+const TIMES=["08:00","10:00","13:00","16:00"];
+let R;try{R=JSON.parse(localStorage.getItem("bordocrm_reserva_v1"))||{bookings:[],seq:1044,whatsapp:""}}catch(e){R={bookings:[],seq:1044,whatsapp:""}}
+const save=()=>localStorage.setItem("bordocrm_reserva_v1",JSON.stringify(R));
+let sel={boat:"b2",pkg:1,date:new Date(Date.now()+864e5).toISOString().slice(0,10),time:"16:00",people:3,extras:[0],name:"",phone:""};
+let done=null;
+function svg(type){if(type==="Van")return `<svg width="150" height="62" viewBox="0 0 190 80"><rect x="15" y="18" width="150" height="38" rx="10" fill="#f4f7f9"/><rect x="28" y="26" width="95" height="18" rx="4" fill="#9fc6d4"/><circle cx="48" cy="60" r="11" fill="#22303a"/><circle cx="140" cy="60" r="11" fill="#22303a"/></svg>`;
+ return `<svg width="170" height="72" viewBox="0 0 210 90"><path d="M20 58 L190 58 L168 80 L45 80Z" fill="#fdfdfd"/><rect x="70" y="34" width="70" height="24" rx="6" fill="#eef4f6"/><rect x="80" y="40" width="50" height="12" rx="3" fill="#7fb8c9"/><line x1="105" y1="34" x2="105" y2="8" stroke="#5b6b74" stroke-width="3"/><path d="M105 8 L132 32 L105 32Z" fill="#fff" opacity=".9"/></svg>`}
+function busy(boat,date,time){return R.bookings.some(b=>b.boat===boat&&b.date===date&&b.time===time&&b.status!=="Cancelada")}
+function totals(){const b=BOATS.find(x=>x.id===sel.boat);const base=b.pkgs[sel.pkg][1];
+ const ex=sel.extras.reduce((a,i)=>a+EXTRAS[i][1],0);return{base,ex,total:base+ex,deposit:base*0.30}}
+function render(){const b=BOATS.find(x=>x.id===sel.boat),t=totals();
+ if(done){document.getElementById("app").innerHTML=`<div class="card" style="text-align:center">
+  <h2>Horário segurado por 2 horas!</h2><div class="code">${done.code}</div>
+  <p>${esc(done.boatName)} · ${esc(done.pkg)}<br>${esc(done.date)} às ${esc(done.time)} · ${done.people} pessoa(s)<br>
+  Total ${BRL(done.total)} · Sinal de 30% do pacote: <b>${BRL(done.deposit)}</b></p>
+  <p class="mut">Combine o sinal no WhatsApp pra confirmar. Se não confirmar em 2 horas, o horário volta a ficar livre.</p>
+  ${R.whatsapp?`<a class="btn" style="display:block;text-decoration:none" target="_blank" href="https://wa.me/${R.whatsapp}?text=${encodeURIComponent("Oi! Reservei na Passeios.com, código "+done.code+". Quero combinar o sinal de "+BRL(done.deposit))}">Combinar sinal no WhatsApp</a>`
+  :`<p class="mut small">WhatsApp da agência ainda não cadastrado na área do dono (abaixo).</p>`}
+  <button class="btn ghost" style="margin-top:14px" onclick="done=null;render()">Fazer outra reserva</button></div>${owner()}`;return}
+ document.getElementById("app").innerHTML=`
+ <div class="card"><h2>1. Escolha o barco ou a van</h2><div class="grid">
+ ${BOATS.map(x=>`<div class="boat ${sel.boat===x.id?"on":""}" onclick="sel.boat='${x.id}';sel.pkg=0;if(sel.people>${x.cap})sel.people=${x.cap};render()">
+  <div class="img ${x.type==="Van"?"van":""}"><span>Foto de exemplo</span>${svg(x.type)}</div>
+  <h3 style="margin:10px 0 2px">${x.name}</h3><span class="mut">${x.type} · até ${x.cap} pessoas</span><br>
+  <b>a partir de ${BRL(Math.min(...x.pkgs.map(p=>p[1])))}</b></div>`).join("")}</div>
+ <label>Pacote — ${b.name}</label><select onchange="sel.pkg=+this.value;render()">
+ ${b.pkgs.map((p,i)=>`<option value="${i}" ${sel.pkg===i?"selected":""}>${p[0]} — ${BRL(p[1])}</option>`).join("")}</select></div>
+ <div class="card"><h2>2. Dia, horário e pessoas</h2>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px"><div><label>Dia</label>
+ <input type="date" value="${sel.date}" min="${new Date().toISOString().slice(0,10)}" onchange="sel.date=this.value;render()"></div>
+ <div><label>Pessoas (máx. ${b.cap})</label><input type="number" min="1" max="${b.cap}" value="${sel.people}" onchange="sel.people=Math.min(${b.cap},Math.max(1,+this.value||1));render()"></div></div>
+ <label>Horários livres</label><div class="slots">
+ ${TIMES.map(h=>{const isBusy=busy(sel.boat,sel.date,h);return `<button class="slot ${sel.time===h&&!isBusy?"on":""} ${isBusy?"busy":""}" ${isBusy?"disabled":""} onclick="sel.time='${h}';render()">${h}${isBusy?" ocupado":""}</button>`}).join("")}
+ </div><p class="mut" style="font-size:13px">Horário ocupado não mostra nome nem telefone de ninguém.</p>
+ <label>Extras</label>${EXTRAS.map((e,i)=>`<div class="row"><span><input type="checkbox" style="width:auto" ${sel.extras.includes(i)?"checked":""} onchange="toggleExtra(${i},this.checked)"> ${e[0]}</span><b>${BRL(e[1])}</b></div>`).join("")}
+ </div>
+ <div class="card"><h2>3. Seus dados e resumo</h2>
+ <label>Nome</label><input id="fName" value="${esc(sel.name)}" placeholder="Seu nome">
+ <label>WhatsApp</label><input id="fPhone" value="${esc(sel.phone)}" placeholder="(24) 99999-9999">
+ <div style="margin-top:16px">
+ <div class="row"><span>${b.name} · ${b.pkgs[sel.pkg][0]}</span><b>${BRL(t.base)}</b></div>
+ ${sel.extras.map(i=>`<div class="row"><span>${EXTRAS[i][0]}</span><b>${BRL(EXTRAS[i][1])}</b></div>`).join("")}
+ <div class="row total"><span>Total</span><span>${BRL(t.total)}</span></div>
+ <div class="row"><span>Sinal de 30% do pacote (extras fora do sinal)</span><b>${BRL(t.deposit)}</b></div></div>
+ <button class="btn" style="margin-top:16px" onclick="book()">Segurar horário por 2 horas</button>
+ <p class="mut" style="font-size:13px;text-align:center">Sem pagamento agora. O sinal é combinado no WhatsApp.</p></div>
+ ${owner()}`}
+function toggleExtra(i,on){sel.extras=on?[...sel.extras,i]:sel.extras.filter(x=>x!==i);render()}
+function book(){sel.name=document.getElementById("fName").value.trim();sel.phone=document.getElementById("fPhone").value.trim();
+ if(!sel.name||!sel.phone){alert("Preencha nome e WhatsApp");return}
+ if(busy(sel.boat,sel.date,sel.time)){alert("Esse horário acabou de ser segurado. Escolha outro.");render();return}
+ const b=BOATS.find(x=>x.id===sel.boat),t=totals();
+ done={code:"PC-"+(R.seq++),boat:sel.boat,boatName:b.name,pkg:b.pkgs[sel.pkg][0],date:sel.date,time:sel.time,
+  people:sel.people,extras:sel.extras.map(i=>EXTRAS[i][0]),total:t.total,deposit:t.deposit,
+  name:sel.name,phone:sel.phone,status:"Pré-reserva 2h",createdAt:new Date().toISOString()};
+ R.bookings.push(done);save();render();window.scrollTo(0,0)}
+function owner(){return `<div class="card"><h2>Área do dono (só você vê no sistema real)</h2>
+ <label>WhatsApp da agência (só números, com DDI+DDD)</label>
+ <div style="display:flex;gap:8px"><input id="ownWhats" value="${esc(R.whatsapp)}" placeholder="5524999990000">
+ <button class="btn ghost" onclick="R.whatsapp=document.getElementById('ownWhats').value.replace(/\\D/g,'');save();render()">Salvar</button></div>
+ <h3 style="margin-top:18px">Reservas recebidas (${R.bookings.length})</h3>
+ ${R.bookings.length?R.bookings.slice().reverse().map(bk=>`<div class="row"><span><b>${bk.code}</b> ${esc(bk.name)} · ${esc(bk.boatName)} ${esc(bk.date)} ${esc(bk.time)}<br>
+ <span class="mut">${esc(bk.phone)} · total ${BRL(bk.total)} · sinal ${BRL(bk.deposit)} · ${esc(bk.status)}</span></span>
+ <span>${bk.status!=="Confirmada"&&bk.status!=="Cancelada"?`<button class="btn ghost" onclick="setStatus('${bk.code}','Confirmada')">Confirmar sinal</button> <button class="btn ghost" onclick="setStatus('${bk.code}','Cancelada')">Cancelar/liberar</button>`:""}</span></div>`).join("")
+ :'<p class="mut">Nenhuma reserva ainda.</p>'}</div>`}
+function setStatus(code,st){const bk=R.bookings.find(x=>x.code===code);if(bk)bk.status=st;save();render()}
+render();
+</script></body></html>

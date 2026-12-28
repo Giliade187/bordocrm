@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BordoCRM — Passeios.com</title>
+<style>
+:root{--bg:#f4f1ea;--card:#fffdf8;--ink:#14202b;--mut:#68737d;--line:#e3ddd0;--nav:#0d1822;--nav2:#132433;--brass:#c19a4b;--brass2:#e6c87a;--sea:#0e6e7e;--ok:#1c7c4d;--warn:#b7791f;--bad:#b3402e;--chip:#efe8d8;--input:#fff}
+body.dark{--bg:#0c141c;--card:#13202d;--ink:#eef2f5;--mut:#9fb0bd;--line:#24384a;--chip:#1d2f40;--input:#0f1c28}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--sea)}button,input,select,textarea{font:inherit}
+.btn{background:var(--nav);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;font-weight:600}
+.btn:hover{filter:brightness(1.25)}.btn.gold{background:var(--brass);color:#171106}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.small{padding:5px 10px;font-size:13px;border-radius:8px}.btn.danger{background:var(--bad)}
+input,select,textarea{background:var(--input);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
+label{font-size:12px;color:var(--mut);font-weight:600;display:block;margin:8px 0 4px}
+#app{display:flex;min-height:100vh}
+aside{width:238px;background:linear-gradient(180deg,var(--nav),var(--nav2));color:#e8eef3;padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;flex:none}
+.logo{font-size:25px;letter-spacing:.34em;font-weight:800}.logo b{color:var(--brass2);letter-spacing:.1em;font-size:15px;vertical-align:super}
+.tag{font-size:11px;letter-spacing:.14em;color:#a9bcc9;border-top:1px solid #2a4156;margin:8px 0 4px;padding-top:8px}
+.agency{color:var(--brass2);font-weight:700;margin:10px 0 16px}
+nav h4{font-size:11px;letter-spacing:.16em;color:#7e95a8;margin:18px 8px 6px;text-transform:uppercase}
+nav button{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:#d7e2ea;padding:9px 10px;border-radius:9px;cursor:pointer;font-size:14.5px}
+nav button:hover{background:#1b3044}nav button.on{background:#223c55;color:#fff;box-shadow:inset 3px 0 var(--brass)}
+nav .bdg{margin-left:auto;background:var(--brass);color:#171106;font-size:11px;font-weight:800;border-radius:99px;padding:1px 7px}
+main{flex:1;padding:26px 30px 60px;min-width:0;max-width:1440px;margin:0 auto;width:100%}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:34px;margin:0;font-weight:600}h2{font-size:19px;margin:0 0 10px}h3{margin:0 0 8px}
+.sub{color:var(--mut);margin-top:4px}.grid{display:grid;gap:16px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(20,32,43,.05)}
+.kpi .n{font-size:30px;font-weight:800}.kpi .l{color:var(--mut);font-size:13px}.kpi .d{color:var(--ok);font-size:12.5px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}.mut{color:var(--mut)}.small{font-size:13px}
+.chip{display:inline-block;background:var(--chip);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:700}
+.chip.ok{background:#dff2e6;color:#14532d}.chip.warn{background:#fbf0d3;color:#7a5410}.chip.bad{background:#fbe3de;color:#7c2415}.chip.sea{background:#d9eef2;color:#0a4b57}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:2px solid var(--line)}
+td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tr.total td{font-weight:800;border-top:2px solid var(--brass);font-size:15px}
+td input{width:84px;padding:5px 7px}td select{width:130px;padding:5px 7px}
+.list>div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.list>div:last-child{border:0}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--sea),var(--brass));color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.boatimg{height:150px;border-radius:12px;position:relative;overflow:hidden;background:linear-gradient(180deg,#bfe0ea 0%,#7fb8c9 45%,#0e6e7e 46%,#0a5462 100%)}
+.boatimg.van{background:linear-gradient(180deg,#dfe9ee 0%,#b9cdd6 55%,#5b6b74 56%,#46545c 100%)}
+.boatimg svg{position:absolute;bottom:18px;left:50%;transform:translateX(-50%)}
+.boatimg .ex{position:absolute;top:8px;left:8px;background:rgba(13,24,34,.75);color:#fff;font-size:11px;padding:2px 8px;border-radius:99px}
+/* Agenda Google style */
+.ag{display:flex;gap:18px}.ag-side{width:230px;flex:none}.mini{font-size:12.5px}.mini table td,.mini table th{padding:4px;text-align:center;border:0}
+.mini td.today{background:var(--sea);color:#fff;border-radius:50%;font-weight:800}
+.week{display:grid;grid-template-columns:52px repeat(7,1fr);flex:1;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card);min-width:640px}
+.week>div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:6px;min-height:54px;font-size:12px}
+.week .hd{font-weight:700;text-align:center;background:var(--chip);min-height:44px}.week .hr{color:var(--mut);text-align:right}
+.ev{background:#d9eef2;border-left:4px solid var(--sea);border-radius:7px;padding:5px 7px;margin:3px 0;color:#0a3742;font-size:12px}
+.ev.hold{background:#fbf0d3;border-color:var(--warn);color:#6b4a0c}.ev.maint{background:#fbe3de;border-color:var(--bad);color:#6e2013}
+body.dark .ev{color:#dff3f7;background:#17394a}body.dark .ev.hold{color:#f5dfae;background:#3d3013}body.dark .ev.maint{color:#f3c4ba;background:#40201a}
+/* Conversas */
+.chatwrap{display:grid;grid-template-columns:320px 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);min-height:560px}
+.chatlist{border-right:1px solid var(--line);overflow:auto}.chatlist .c{display:flex;gap:10px;padding:13px;cursor:pointer;border-bottom:1px solid var(--line)}
+.chatlist .c:hover,.chatlist .c.on{background:var(--chip)}
+.chatwin{display:flex;flex-direction:column}.chathead{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.msgs{flex:1;padding:16px;overflow:auto;background:radial-gradient(circle at 20% 10%,rgba(193,154,75,.08),transparent 40%)}
+.msg{max-width:68%;padding:9px 13px;border-radius:14px;margin:6px 0;background:var(--chip);line-height:1.4}
+.msg.me{margin-left:auto;background:#cdeeda;color:#123b24}body.dark .msg.me{background:#17402c;color:#dff5e6}
+.msg .t{display:block;font-size:11px;color:var(--mut);text-align:right;margin-top:3px}
+.sendbar{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line)}.sendbar input{flex:1}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:99px;cursor:pointer;font-weight:700}
+.tabs button.on{background:var(--nav);color:#fff}
+/* CRM */
+.board{display:flex;gap:14px;overflow-x:auto;padding-bottom:14px;align-items:flex-start}
+.col{min-width:262px;width:262px;background:var(--chip);border-radius:14px;padding:12px;min-height:300px}
+.col h3{font-size:14px;display:flex;justify-content:space-between}.col.over{outline:2px dashed var(--brass)}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;cursor:grab;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.lead:active{cursor:grabbing}.lead .v{font-weight:800;color:var(--sea)}
+.drawer{position:fixed;top:0;right:0;width:min(430px,94vw);height:100vh;background:var(--card);border-left:1px solid var(--line);box-shadow:-12px 0 32px rgba(0,0,0,.18);padding:22px;overflow:auto;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(10,18,26,.55);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal .box{background:var(--card);border-radius:18px;padding:24px;width:min(560px,96vw);max-height:92vh;overflow:auto}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--nav);color:#fff;padding:12px 20px;border-radius:12px;z-index:80;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.voucher{border:2px dashed var(--brass);border-radius:18px;padding:26px;background:var(--card);max-width:640px}
+.switch{position:relative;width:48px;height:26px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:#cbd5dc;border-radius:99px;transition:.2s}.switch i:after{content:"";position:absolute;width:20px;height:20px;background:#fff;border-radius:50%;top:3px;left:3px;transition:.2s}
+.switch input:checked+i{background:var(--ok)}.switch input:checked+i:after{left:25px}
+.perm{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+#burger{display:none}
+@media(max-width:900px){aside{position:fixed;z-index:70;transform:translateX(-105%);transition:.25s}aside.open{transform:none;box-shadow:12px 0 32px rgba(0,0,0,.35)}
+main{padding:18px 14px 60px}.g4,.g3,.g2{grid-template-columns:1fr}.chatwrap{grid-template-columns:1fr}.chatlist{max-height:240px}
+.ag{flex-direction:column}.ag-side{width:100%}#burger{display:inline-block}h1{font-size:27px}.week{min-width:560px}.scrollx{overflow-x:auto}}
+@media print{aside,.top .btn,#burger{display:none}main{padding:0}}
+</style></head>
+<body>
+<div id="app">
+<aside id="side">
+ <div class="logo">BORDO<b>CRM</b></div>
+ <div class="tag">DO PRIMEIRO OI ATÉ EMBARCAR</div>
+ <div class="agency" id="agencyName">Passeios.com</div>
+ <nav id="nav"></nav>
+ <div class="small" style="color:#8fa6b8;margin-top:22px">Modo de teste<br>Canais reais desligados</div>
+</aside>
+<main>
+ <div class="top"><div><button class="btn ghost small" id="burger" onclick="document.getElementById('side').classList.toggle('open')">☰ Menu</button>
+ <h1 id="title">Hoje</h1><div class="sub" id="subtitle"></div></div>
+ <div class="row" id="topActions"></div></div>
+ <div id="view"></div>
+</main>
+</div>
+<div id="overlay"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const BRL=v=>"R$ "+Number(v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=p=>p+"-"+Math.random().toString(36).slice(2,8);
+const todayISO=()=>new Date().toISOString().slice(0,10);
+function seed(){return {
+ settings:{agency:"Passeios.com",theme:"auto",commission:10,whatsapp:"",instagram:"@passeios.com",holdHours:2,deposit:30,robot:true,robotName:"Marina"},
+ boats:[
+  {id:"b1",name:"Lancha Sereia",type:"Lancha",cap:12,skipper:"Cap. André",status:"Ativa",pkgs:[["Passeio 2h",650],["Meio dia 4h",1100],["Dia inteiro 8h",1900]]},
+  {id:"b2",name:"Lancha Netuno",type:"Lancha",cap:16,skipper:"Cap. Paula",status:"Ativa",pkgs:[["Passeio 2h",850],["Pôr do sol 2h",950],["Dia inteiro 8h",2400]]},
+  {id:"b3",name:"Jet Ski",type:"Jet Ski",cap:2,skipper:"—",status:"Ativa",pkgs:[["30 min",250],["1 hora",420]]},
+  {id:"b4",name:"Flyboard",type:"Flyboard",cap:1,skipper:"Instrutor Leo",status:"Manutenção",pkgs:[["Voo 20 min",380],["Voo 40 min",650]]},
+  {id:"b5",name:"Van de translado",type:"Van",cap:15,skipper:"Motorista Rui",status:"Ativa",pkgs:[["Ida",250],["Volta",250],["Dia inteiro",800]]}],
+ events:[
+  {id:"e1",boat:"b1",date:todayISO(),start:"09:00",end:"11:00",title:"Família Costa — Passeio 2h",kind:"ok",who:"Camila"},
+  {id:"e2",boat:"b2",date:todayISO(),start:"16:00",end:"18:00",title:"PC-1042 Pôr do sol — pré-reserva 2h",kind:"hold",who:"Priscila"},
+  {id:"e3",boat:"b4",date:todayISO(),start:"08:00",end:"12:00",title:"Manutenção Flyboard",kind:"maint",who:"—"},
+  {id:"e4",boat:"b5",date:todayISO(),start:"07:30",end:"08:30",title:"Translado hotel → marina",kind:"ok",who:"Rafael"}],
+ funnels:[
+  {id:"f1",name:"Vendas de passeio",stages:["Lead novo","Conversando","Cotação enviada","Pré-reserva","Fechado","Perdido"]},
+  {id:"f2",name:"Eventos e aniversário",stages:["Lead novo","Briefing","Proposta","Sinal pago","Realizado"]},
+  {id:"f3",name:"Pós-venda",stages:["Embarcou","Avaliação pedida","Indicou alguém","Cliente fiel"]},
+  {id:"f4",name:"Recuperação",stages:["Sem resposta","Retomada 1","Retomada 2","Voltou","Descartado"]}],
+ tags:["Aniversário","Família","Corporativo","Meta Ads","Indicação","Urgente"],
+ leads:[
+  {id:"l1",name:"Mariana Costa",phone:"(24) 99999-0101",funnel:"f1",stage:0,tags:["Meta Ads","Família"],value:1100,seller:"Camila",channel:"WhatsApp",desc:"Quer passeio sábado com 8 pessoas.",msgs:[["in","Oi! Quanto custa passeio pra 8 pessoas sábado?"],["out","Oi, Mariana! A Lancha Sereia leva até 12. Meio dia sai R$ 1.100. Quer que eu segure o horário?"]]},
+  {id:"l2",name:"Roberto Alves",phone:"(21) 98888-0202",funnel:"f1",stage:2,tags:["Corporativo"],value:2400,seller:"Priscila",channel:"Instagram",desc:"Empresa, 14 pessoas, precisa nota.",msgs:[["in","Preciso de lancha pra equipe da empresa"],["out","A Netuno leva 16. Dia inteiro R$ 2.400. Te mando a proposta?"]]},
+  {id:"l3",name:"Juliana Prado",phone:"(24) 97777-0303",funnel:"f1",stage:3,tags:["Aniversário"],value:950,seller:"Camila",channel:"WhatsApp",desc:"Pôr do sol aniversário, sinal pendente.",msgs:[["in","Quero o pôr do sol de sábado!"],["out","Segurei por 2h. Sinal de 30% pra confirmar, pode ser?"]]},
+  {id:"l4",name:"Felipe Santos",phone:"(11) 96666-0404",funnel:"f2",stage:1,tags:["Aniversário","Urgente"],value:1900,seller:"Rafael",channel:"WhatsApp",desc:"Aniversário 30 anos, decoração no barco.",msgs:[["in","Fazem aniversário no barco?"]]},
+  {id:"l5",name:"Ana Beatriz",phone:"(24) 95555-0505",funnel:"f3",stage:1,tags:["Indicação"],value:650,seller:"Camila",channel:"Instagram",desc:"Embarcou domingo, pedir avaliação.",msgs:[["out","Ana, como foi o passeio? Se puder deixar uma avaliação ajuda demais!"]]},
+  {id:"l6",name:"Carlos Mendes",phone:"(21) 94444-0606",funnel:"f4",stage:0,tags:[],value:850,seller:"Priscila",channel:"WhatsApp",desc:"Pediu preço e sumiu há 3 dias.",msgs:[["in","Qual o preço?"],["out","Passeio 2h na Netuno: R$ 850 pra até 16 pessoas."]]}],
+ comments:[
+  {id:"c1",user:"@turista.rj",text:"Qual o valor do pôr do sol?",post:"Reels pôr do sol em Angra",done:false},
+  {id:"c2",user:"@familia.viajante",text:"Criança de 4 anos pode ir?",post:"Foto Lancha Sereia",done:false},
+  {id:"c3",user:"@noivos2027",text:"Vocês fazem pedido de casamento no barco?",post:"Reels aniversário a bordo",done:true}],
+ sales:[
+  {id:"s1",code:"PC-1038",client:"Família Costa",boat:"Lancha Sereia",pkg:"Meio dia 4h",date:todayISO(),time:"09:00",source:"WhatsApp",seller:"Camila",value:1950,commissionPct:10,costs:0,taxes:0,status:"Confirmada"},
+  {id:"s2",code:"PC-1039",client:"Roberto Alves",boat:"Lancha Netuno",pkg:"Dia inteiro 8h",date:todayISO(),time:"10:00",source:"Instagram",seller:"Priscila",value:2400,commissionPct:10,costs:0,taxes:0,status:"Confirmada"},
+  {id:"s3",code:"PC-1040",client:"Ana Beatriz",boat:"Lancha Sereia",pkg:"Passeio 2h",date:todayISO(),time:"13:00",source:"Indicação",seller:"Camila",value:650,commissionPct:10,costs:0,taxes:0,status:"Confirmada"},
+  {id:"s4",code:"PC-1041",client:"Grupo Hotel Paraíso",boat:"Van de translado",pkg:"Dia inteiro",date:todayISO(),time:"08:00",source:"Parceria",seller:"Rafael",value:800,commissionPct:10,costs:0,taxes:0,status:"Confirmada"},
+  {id:"s5",code:"PC-1042",client:"Juliana Prado",boat:"Lancha Netuno",pkg:"Pôr do sol 2h",date:todayISO(),time:"16:00",source:"WhatsApp",seller:"Camila",value:950,commissionPct:10,costs:0,taxes:0,status:"Pré-reserva"},
+  {id:"s6",code:"PC-1037",client:"Felipe Santos",boat:"Jet Ski",pkg:"1 hora × 6",date:todayISO(),time:"11:00",source:"Meta Ads",seller:"Rafael",value:2540,commissionPct:10,costs:0,taxes:0,status:"Confirmada"},
+  {id:"s7",code:"PC-1043",client:"Marina Duarte",boat:"Lancha Netuno",pkg:"Passeio 2h",date:todayISO(),time:"14:00",source:"WhatsApp",seller:"Priscila",value:1000,commissionPct:10,costs:0,taxes:0,status:"Confirmada"}],
+ team:[
+  {id:"t1",name:"Giliade",email:"dono@passeios.com",role:"Dono",perms:{Hoje:1,Agenda:1,Barcos:1,Conversas:1,CRM:1,Reserva:1,Equipe:1,Financeiro:1,Voucher:1,"Robô":1,"Configurações":1}},
+  {id:"t2",name:"Camila",email:"camila@passeios.com",role:"Vendedora",perms:{Hoje:1,Agenda:1,Barcos:1,Conversas:1,CRM:1,Reserva:1,Equipe:0,Financeiro:0,Voucher:1,"Robô":0,"Configurações":0}},
+  {id:"t3",name:"Priscila",email:"priscila@passeios.com",role:"Vendedora",perms:{Hoje:1,Agenda:1,Barcos:1,Conversas:1,CRM:1,Reserva:1,Equipe:0,Financeiro:0,Voucher:1,"Robô":0,"Configurações":0}},
+  {id:"t4",name:"Rafael",email:"rafael@passeios.com",role:"Vendedor",perms:{Hoje:1,Agenda:1,Barcos:1,Conversas:1,CRM:1,Reserva:1,Equipe:0,Financeiro:0,Voucher:1,"Robô":0,"Configurações":0}}],
+ reminders:[
+  {id:"r1",when:"Hoje 15:00",text:"Lembrar Juliana Prado do embarque 16h (PC-1042)",done:false},
+  {id:"r2",when:"Hoje 18:30",text:"Pedir avaliação pra Família Costa",done:false},
+  {id:"r3",when:"Amanhã 08:00",text:"Conferir previsão do mar e avisar clientes se mudar",done:false}]
+}}
+let S; try{S=JSON.parse(localStorage.getItem("bordocrm_v1"))||seed()}catch(e){S=seed()}
+const save=()=>localStorage.setItem("bordocrm_v1",JSON.stringify(S));
+let page="Hoje", chatTab="WhatsApp", chatId="l1", funnelId="f1", boatFilter="Todos", finFilter="Todas", agendaMode="Semana", viewAs=null;
+const MENUS=[["Operação",["Hoje","Agenda","Barcos"]],["Vendas",["Conversas","CRM","Reserva"]],["Gestão",["Equipe","Financeiro","Voucher"]],["Automação",["Robô","Configurações"]]];
+const ICONS={Hoje:"◉",Agenda:"▦",Barcos:"⛵",Conversas:"💬",CRM:"▥",Reserva:"🎟",Equipe:"👥",Financeiro:"R$","Voucher":"✦","Robô":"🤖","Configurações":"⚙"};
+function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200)}
+function applyTheme(){const t=S.settings.theme;const dark=t==="escuro"||(t==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);document.body.classList.toggle("dark",dark)}
+function allowed(p){if(!viewAs)return true;const u=S.team.find(x=>x.id===viewAs);return !u||!!u.perms[p]}
+function nav(){ $("#nav").innerHTML=MENUS.map(([g,items])=>"<h4>"+g+"</h4>"+items.filter(allowed).map(p=>{
+ const b=p==="Conversas"?S.leads.length:p==="CRM"?S.leads.filter(l=>l.stage<4).length:"";
+ return `<button class="${page===p?"on":""}" onclick="go('${p}')"><span>${ICONS[p]}</span>${p}${b?`<span class="bdg">${b}</span>`:""}</button>`}).join("")).join("");
+ $("#agencyName").textContent=S.settings.agency;}
+function go(p){page=p;$("#side").classList.remove("open");render()}
+function head(t,sub,actions=""){$("#title").textContent=t;$("#subtitle").textContent=sub;$("#topActions").innerHTML=actions}
+const boat=id=>S.boats.find(b=>b.id===id)||{};
+const initials=n=>n.split(" ").map(x=>x[0]).slice(0,2).join("").toUpperCase();
+function boatSVG(type){if(type==="Van")return `<svg width="190" height="80" viewBox="0 0 190 80"><rect x="15" y="18" width="150" height="38" rx="10" fill="#f4f7f9"/><rect x="28" y="26" width="95" height="18" rx="4" fill="#9fc6d4"/><circle cx="48" cy="60" r="11" fill="#22303a"/><circle cx="140" cy="60" r="11" fill="#22303a"/></svg>`;
+ return `<svg width="210" height="90" viewBox="0 0 210 90"><path d="M20 58 L190 58 L168 80 L45 80 Z" fill="#fdfdfd"/><rect x="70" y="34" width="70" height="24" rx="6" fill="#eef4f6"/><rect x="80" y="40" width="50" height="12" rx="3" fill="#7fb8c9"/><line x1="105" y1="34" x2="105" y2="8" stroke="#5b6b74" stroke-width="3"/><path d="M105 8 L132 32 L105 32Z" fill="#fff" opacity=".9"/></svg>`}
+/* ---------- HOJE ---------- */
+function vHoje(){head("Hoje",new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})+" · "+S.settings.agency,
+ `<button class="btn gold" onclick="go('Reserva')">+ Nova reserva</button>`);
+ const conf=S.sales.filter(s=>s.status==="Confirmada"),tot=conf.reduce((a,s)=>a+s.value,0);
+ const holds=S.sales.filter(s=>s.status==="Pré-reserva");
+ $("#view").innerHTML=`
+ <div class="grid g4">
+  <div class="card kpi"><div class="l">Vendido hoje (confirmado)</div><div class="n">${BRL(tot)}</div><div class="d">${conf.length} vendas</div></div>
+  <div class="card kpi"><div class="l">Embarques hoje</div><div class="n">${S.events.filter(e=>e.kind==="ok").length}</div><div class="d">frota em operação</div></div>
+  <div class="card kpi"><div class="l">Pré-reservas segurando horário</div><div class="n">${holds.length}</div><div class="d" style="color:var(--warn)">aguardando sinal de ${S.settings.deposit}%</div></div>
+  <div class="card kpi"><div class="l">Leads no CRM</div><div class="n">${S.leads.length}</div><div class="d">WhatsApp + Instagram</div></div>
+ </div>
+ <div class="grid g2" style="margin-top:16px">
+  <div class="card"><h2>Precisa de atenção</h2><div class="list">
+   ${holds.map(s=>`<div><span><b>${esc(s.code)}</b> ${esc(s.client)} — ${esc(s.boat)} ${s.time}<br><span class="mut small">Sinal de ${BRL(s.value*S.settings.deposit/100)} pendente, segura ${S.settings.holdHours}h</span></span><button class="btn small gold" onclick="confirmSale('${s.id}')">Confirmar sinal</button></div>`).join("")}
+   ${S.comments.filter(c=>!c.done).map(c=>`<div><span>Comentário Instagram <b>${esc(c.user)}</b><br><span class="mut small">“${esc(c.text)}”</span></span><button class="btn small ghost" onclick="go('Conversas');chatTab='Comentários';render()">Responder</button></div>`).join("")}
+   <div><span><b>Flyboard</b> em manutenção<br><span class="mut small">Não vender até liberar na Agenda</span></span><span class="chip bad">Manutenção</span></div>
+  </div></div>
+  <div class="card"><h2>Próximos embarques</h2><div class="list">
+   ${S.events.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(e=>`<div><span><b>${e.start}–${e.end}</b> ${esc(boat(e.boat).name)}<br><span class="mut small">${esc(e.title)} · ${esc(boat(e.boat).skipper)}</span></span><span class="chip ${e.kind==="ok"?"ok":e.kind==="hold"?"warn":"bad"}">${e.kind==="ok"?"Confirmado":e.kind==="hold"?"Pré-reserva":"Manutenção"}</span></div>`).join("")}
+  </div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Ocupação da frota hoje</h2>
+ ${S.boats.map(b=>{const n=S.events.filter(e=>e.boat===b.id).length;return `<div class="row spread" style="padding:7px 0;border-bottom:1px solid var(--line)"><span><b>${esc(b.name)}</b> <span class="mut small">${b.cap} pessoas · ${esc(b.skipper)}</span></span><span class="chip ${b.status==="Ativa"?"sea":"bad"}">${b.status} · ${n} horário(s)</span></div>`}).join("")}
+ </div>`}
+function confirmSale(id){const s=S.sales.find(x=>x.id===id);s.status="Confirmada";save();toast("Sinal confirmado: "+s.code);render()}
+/* ---------- AGENDA ---------- */
+function vAgenda(){head("Agenda","Frota inteira, estilo Google Agenda — conflito, marinheiro, manutenção e trava de pré-reserva",
+ `<button class="btn ghost" onclick="agendaMode='Dia';render()">Dia</button><button class="btn ghost" onclick="agendaMode='Semana';render()">Semana</button><button class="btn ghost" onclick="agendaMode='Mês';render()">Mês</button><button class="btn gold" onclick="newEvent()">+ Evento</button>`);
+ const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1),days=new Date(y,m+1,0).getDate();
+ let mini="<table><tr>"+["D","S","T","Q","Q","S","S"].map(d=>"<th>"+d+"</th>").join("")+"</tr><tr>";
+ for(let i=0;i<first.getDay();i++)mini+="<td></td>";
+ for(let d=1;d<=days;d++){if((first.getDay()+d-1)%7===0&&d>1)mini+="</tr><tr>";mini+=`<td class="${d===now.getDate()?"today":""}">${d}</td>`}
+ mini+="</tr></table>";
+ const dow=["dom","seg","ter","qua","qui","sex","sáb"],hours=["07:00","09:00","11:00","13:00","15:00","17:00"];
+ const cols=agendaMode==="Dia"?[now]:[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(now.getDate()-now.getDay()+i);return d});
+ let grid=`<div class="scrollx"><div class="week" style="grid-template-columns:52px repeat(${cols.length},1fr)"><div class="hd"></div>`+
+  cols.map(d=>`<div class="hd">${dow[d.getDay()]}<br><span style="font-size:19px">${d.getDate()}</span></div>`).join("");
+ hours.forEach(h=>{grid+=`<div class="hr">${h}</div>`+cols.map(d=>{
+   const iso=d.toISOString().slice(0,10);
+   const evs=S.events.filter(e=>e.date===iso&&e.start.slice(0,2)===h.slice(0,2));
+   return "<div>"+evs.map(e=>`<div class="ev ${e.kind==="hold"?"hold":e.kind==="maint"?"maint":""}" title="${esc(e.title)}"><b>${e.start} ${esc(boat(e.boat).name)}</b><br>${esc(e.title)}</div>`).join("")+"</div>"}).join("")});
+ grid+="</div></div>";
+ const monthView=agendaMode==="Mês"?`<div class="card"><h2>${now.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}</h2><div class="mini">${mini}</div><p class="mut small">${S.events.length} eventos cadastrados. Use Semana/Dia para ver horários da frota.</p></div>`:"";
+ $("#view").innerHTML=`<div class="ag"><div class="ag-side"><div class="card mini"><h3>${now.toLocaleDateString("pt-BR",{month:"long",year:"numeric"})}</h3>${mini}</div>
+ <div class="card" style="margin-top:14px"><h3>Frota</h3>${S.boats.map(b=>`<div class="row spread small" style="padding:5px 0"><span>${esc(b.name)}</span><span class="chip ${b.status==="Ativa"?"ok":"bad"}">${b.status}</span></div>`).join("")}
+ <p class="mut small">Pré-reserva trava o horário por ${S.settings.holdHours}h até o sinal de ${S.settings.deposit}%.</p></div></div>
+ <div style="flex:1;min-width:0">${monthView||grid}
+ <div class="card" style="margin-top:16px"><h2>Eventos de hoje</h2><div class="list">
+ ${S.events.map(e=>`<div><span><b>${e.start}–${e.end}</b> ${esc(boat(e.boat).name)} — ${esc(e.title)}<br><span class="mut small">Responsável: ${esc(boat(e.boat).skipper)} · Vendido por ${esc(e.who)}</span></span><button class="btn small ghost" onclick="delEvent('${e.id}')">Excluir</button></div>`).join("")}
+ </div></div></div></div>`}
+function delEvent(id){S.events=S.events.filter(e=>e.id!==id);save();render()}
+function newEvent(){modal(`<h2>Novo evento na agenda</h2>
+ <label>Barco / van</label><select id="neBoat">${S.boats.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join("")}</select>
+ <label>Título</label><input id="neTitle" placeholder="Ex.: Família Silva — Passeio 2h">
+ <div class="grid g2"><div><label>Data</label><input type="date" id="neDate" value="${todayISO()}"></div>
+ <div><label>Início</label><input type="time" id="neStart" value="09:00"></div></div>
+ <label>Fim</label><input type="time" id="neEnd" value="11:00">
+ <label>Tipo</label><select id="neKind"><option value="ok">Confirmado</option><option value="hold">Pré-reserva (trava ${S.settings.holdHours}h)</option><option value="maint">Manutenção</option></select>
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="saveEvent()">Salvar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveEvent(){const b=$("#neBoat").value,d=$("#neDate").value,st=$("#neStart").value,en=$("#neEnd").value;
+ const clash=S.events.find(e=>e.boat===b&&e.date===d&&st<e.end&&en>e.start);
+ if(clash){toast("Conflito: "+boat(b).name+" já tem "+clash.start+"–"+clash.end);return}
+ S.events.push({id:uid("e"),boat:b,date:d,start:st,end:en,title:$("#neTitle").value||"Reserva",kind:$("#neKind").value,who:"—"});
+ save();closeModal();toast("Evento criado sem conflito");render()}
+/* ---------- BARCOS ---------- */
+function vBarcos(){const types=["Todos",...new Set(S.boats.map(b=>b.type))];
+ head("Barcos","Frota cadastrada com foto de exemplo, capacidade, marinheiro e pacotes editáveis",
+ `<button class="btn gold" onclick="editBoat()">+ Cadastrar barco/van</button>`);
+ $("#view").innerHTML=`<div class="tabs">${types.map(t=>`<button class="${boatFilter===t?"on":""}" onclick="boatFilter='${t}';render()">${t}</button>`).join("")}</div>
+ <div class="grid g3">${S.boats.filter(b=>boatFilter==="Todos"||b.type===boatFilter).map(b=>`
+ <div class="card"><div class="boatimg ${b.type==="Van"?"van":""}"><span class="ex">Foto de exemplo</span>${boatSVG(b.type)}</div>
+ <h2 style="margin-top:14px">${esc(b.name)}</h2>
+ <div class="row"><span class="chip sea">${esc(b.type)}</span><span class="chip">${b.cap} pessoas</span><span class="chip ${b.status==="Ativa"?"ok":"bad"}">${b.status}</span></div>
+ <p class="mut small">Responsável: ${esc(b.skipper)}</p>
+ <div class="list">${b.pkgs.map(p=>`<div><span>${esc(p[0])}</span><b>${BRL(p[1])}</b></div>`).join("")}</div>
+ <div class="row" style="margin-top:12px"><button class="btn small" onclick="editBoat('${b.id}')">Editar</button>
+ <button class="btn small ghost" onclick="go('Agenda')">Ver agenda</button></div></div>`).join("")}</div>`}
+function editBoat(id){const b=S.boats.find(x=>x.id===id)||{name:"",type:"Lancha",cap:10,skipper:"",status:"Ativa",pkgs:[["Passeio 2h",650]]};
+ modal(`<h2>${id?"Editar":"Cadastrar"} barco / van</h2>
+ <label>Nome</label><input id="ebName" value="${esc(b.name)}">
+ <div class="grid g2"><div><label>Tipo</label><select id="ebType">${["Lancha","Jet Ski","Flyboard","Van","Escuna"].map(t=>`<option ${b.type===t?"selected":""}>${t}</option>`).join("")}</select></div>
+ <div><label>Capacidade (pessoas)</label><input type="number" id="ebCap" value="${b.cap}"></div></div>
+ <label>Marinheiro / responsável</label><input id="ebSkip" value="${esc(b.skipper)}">
+ <label>Status</label><select id="ebStatus"><option ${b.status==="Ativa"?"selected":""}>Ativa</option><option ${b.status==="Manutenção"?"selected":""}>Manutenção</option></select>
+ <label>Pacotes (um por linha: Nome = preço)</label><textarea id="ebPkgs" rows="4">${b.pkgs.map(p=>p[0]+" = "+p[1]).join("\n")}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="saveBoat('${id||""}')">Salvar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveBoat(id){const pkgs=$("#ebPkgs").value.split("\n").filter(Boolean).map(l=>{const[a,b]=l.split("=");return[(a||"Pacote").trim(),parseFloat((b||"0").replace(",","."))||0]});
+ const data={name:$("#ebName").value||"Sem nome",type:$("#ebType").value,cap:+$("#ebCap").value||1,skipper:$("#ebSkip").value,status:$("#ebStatus").value,pkgs};
+ if(id)Object.assign(S.boats.find(b=>b.id===id),data);else S.boats.push({id:uid("b"),...data});
+ save();closeModal();toast("Frota atualizada");render()}
+/* ---------- CONVERSAS ---------- */
+function vConversas(){head("Conversas","WhatsApp como WhatsApp Web, Direct como Instagram e comentários — modo de teste, canais reais desligados",
+ `<button class="btn ghost" onclick="toast('Conexão real desligada no teste. WhatsApp via QR e Instagram via parceiro Meta quando você mandar.')">Conectar canais</button>`);
+ const tabs=["WhatsApp","Instagram","Comentários"];
+ let body="";
+ if(chatTab==="Comentários"){
+  body=`<div class="card"><h2>Comentários do Instagram</h2><div class="list">
+  ${S.comments.map(c=>`<div><span><b>${esc(c.user)}</b> <span class="mut small">em ${esc(c.post)}</span><br>“${esc(c.text)}”</span>
+  ${c.done?'<span class="chip ok">Respondido</span>':`<span class="row"><input id="cm-${c.id}" placeholder="Responder..." style="width:220px"><button class="btn small gold" onclick="answerComment('${c.id}')">Responder</button></span>`}
+  </div>`).join("")}</div><p class="mut small">Respondendo aqui, no sistema real a resposta sai no comentário e o lead pode virar conversa no Direct/CRM.</p></div>`;
+ }else{
+  const leads=S.leads.filter(l=>l.channel===chatTab);
+  if(!leads.find(l=>l.id===chatId)&&leads[0])chatId=leads[0].id;
+  const cur=S.leads.find(l=>l.id===chatId);
+  body=`<div class="chatwrap"><div class="chatlist">
+   <div style="padding:13px"><input placeholder="Buscar conversa..." oninput="filterChats(this.value)"></div>
+   ${leads.map(l=>`<div class="c ${l.id===chatId?"on":""}" data-name="${esc(l.name.toLowerCase())}" onclick="chatId='${l.id}';render()">
+    <span class="avatar">${initials(l.name)}</span><span><b>${esc(l.name)}</b><br><span class="mut small">${esc((l.msgs[l.msgs.length-1]||["",""])[1].slice(0,42))}…</span><br>
+    ${l.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</span></div>`).join("")||'<p class="mut" style="padding:14px">Nenhuma conversa aqui ainda.</p>'}
+  </div><div class="chatwin">
+   ${cur?`<div class="chathead"><span class="avatar">${initials(cur.name)}</span><span><b>${esc(cur.name)}</b><br><span class="mut small">${esc(cur.phone)} · vendedor(a): ${esc(cur.seller)} · ${chatTab}</span></span>
+    <button class="btn small ghost" style="margin-left:auto" onclick="openLead('${cur.id}')">Ver no CRM</button></div>
+   <div class="msgs">${cur.msgs.map(m=>`<div class="msg ${m[0]==="out"?"me":""}">${esc(m[1])}<span class="t">${m[0]==="out"?"✓✓":""}</span></div>`).join("")}</div>
+   <div class="sendbar"><input id="chatInput" placeholder="Digite uma mensagem" onkeydown="if(event.key==='Enter')sendMsg()">
+   <button class="btn gold" onclick="sendMsg()">Enviar</button></div>`:'<p class="mut" style="padding:20px">Selecione uma conversa.</p>'}
+  </div></div>`;
+ }
+ $("#view").innerHTML=`<div class="tabs">${tabs.map(t=>`<button class="${chatTab===t?"on":""}" onclick="chatTab='${t}';render()">${t==="WhatsApp"?"💬 WhatsApp":t==="Instagram"?"◎ Instagram Direct":"💭 Comentários"}</button>`).join("")}</div>${body}`}
+function filterChats(q){$$(".chatlist .c").forEach(c=>c.style.display=c.dataset.name.includes(q.toLowerCase())?"":"none")}
+function sendMsg(){const v=$("#chatInput").value.trim();if(!v)return;const l=S.leads.find(x=>x.id===chatId);l.msgs.push(["out",v]);save();render();toast("Mensagem registrada (teste — canal real desligado)")}
+function answerComment(id){const v=document.getElementById("cm-"+id).value.trim();if(!v){toast("Escreva a resposta");return}
+ S.comments.find(c=>c.id===id).done=true;save();toast("Comentário respondido (teste)");render()}
+/* ---------- CRM ---------- */
+function vCRM(){const f=S.funnels.find(x=>x.id===funnelId)||S.funnels[0];funnelId=f.id;
+ head("CRM","Vários funis por objetivo, tags configuráveis — arraste o card, clique curto abre o detalhe",
+ `<button class="btn ghost" onclick="editTags()">Tags</button><button class="btn ghost" onclick="editFunnel()">Editar funil</button><button class="btn gold" onclick="newLead()">+ Novo lead</button>`);
+ $("#view").innerHTML=`<div class="tabs">${S.funnels.map(x=>`<button class="${x.id===funnelId?"on":""}" onclick="funnelId='${x.id}';render()">${esc(x.name)}</button>`).join("")}
+ <button onclick="newFunnel()">+ Funil</button></div>
+ <div class="board">${f.stages.map((st,i)=>{
+  const leads=S.leads.filter(l=>l.funnel===f.id&&l.stage===i);
+  return `<div class="col" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropLead(event,${i})">
+  <h3>${esc(st)}<span class="chip">${leads.length}</span></h3>
+  ${leads.map(l=>`<div class="lead" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${l.id}')" onclick="openLead('${l.id}')">
+   <b>${esc(l.name)}</b><br><span class="mut small">${esc(l.phone)} · ${esc(l.channel)}</span><br>
+   <span class="v">${BRL(l.value)}</span> <span class="mut small">· ${esc(l.seller)}</span><br>
+   ${l.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</div>`).join("")}
+  </div>`}).join("")}</div>
+ <p class="mut small">Arraste pra mudar de etapa. Clique no card pra abrir detalhe, descrição interna, vendedor e conversa sem sair do CRM.</p>`}
+function dropLead(ev,stage){ev.preventDefault();const id=ev.dataTransfer.getData("text/plain");
+ const l=S.leads.find(x=>x.id===id);if(l){l.stage=stage;l.funnel=funnelId;save();toast(l.name+" → "+S.funnels.find(f=>f.id===funnelId).stages[stage])}render()}
+function openLead(id){const l=S.leads.find(x=>x.id===id);if(!l)return;
+ $("#overlay").innerHTML=`<div class="drawer"><div class="row spread"><h2>${esc(l.name)}</h2><button class="btn ghost small" onclick="closeOverlay()">✕</button></div>
+ <p class="mut">${esc(l.phone)} · ${esc(l.channel)} · valor <b>${BRL(l.value)}</b></p>
+ <div>${l.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</div>
+ <label>Descrição interna</label><textarea id="ldDesc" rows="3">${esc(l.desc)}</textarea>
+ <label>Vendedor(a) responsável</label><select id="ldSeller">${[...new Set(S.team.map(t=>t.name))].map(n=>`<option ${l.seller===n?"selected":""}>${esc(n)}</option>`).join("")}</select>
+ <label>Funil</label><select id="ldFunnel">${S.funnels.map(f=>`<option value="${f.id}" ${l.funnel===f.id?"selected":""}>${esc(f.name)}</option>`).join("")}</select>
+ <label>Tags (separadas por vírgula)</label><input id="ldTags" value="${esc(l.tags.join(", "))}">
+ <div class="row" style="margin:16px 0"><button class="btn gold" onclick="saveLead('${l.id}')">Salvar</button>
+ <button class="btn ghost" onclick="closeOverlay();chatTab='${l.channel}';chatId='${l.id}';go('Conversas')">Ver conversa</button></div>
+ <h3>Conversa</h3>${l.msgs.map(m=>`<div class="msg ${m[0]==="out"?"me":""}">${esc(m[1])}</div>`).join("")}</div>`}
+function saveLead(id){const l=S.leads.find(x=>x.id===id);l.desc=$("#ldDesc").value;l.seller=$("#ldSeller").value;
+ const nf=$("#ldFunnel").value;if(nf!==l.funnel){l.funnel=nf;l.stage=0}
+ l.tags=$("#ldTags").value.split(",").map(s=>s.trim()).filter(Boolean);save();closeOverlay();toast("Lead atualizado no CRM e nas Conversas");render()}
+function closeOverlay(){$("#overlay").innerHTML=""}
+function newLead(){modal(`<h2>Novo lead</h2><label>Nome</label><input id="nlName"><label>Telefone/WhatsApp</label><input id="nlPhone">
+ <label>Canal</label><select id="nlChannel"><option>WhatsApp</option><option>Instagram</option></select>
+ <label>Valor estimado</label><input type="number" id="nlValue" value="850">
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="saveNewLead()">Criar</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveNewLead(){S.leads.push({id:uid("l"),name:$("#nlName").value||"Sem nome",phone:$("#nlPhone").value,funnel:funnelId,stage:0,tags:[],value:+$("#nlValue").value||0,seller:"Camila",channel:$("#nlChannel").value,desc:"",msgs:[["in","Oi! Quero saber mais."]]});
+ save();closeModal();toast("Lead criado");render()}
+function editTags(){modal(`<h2>Tags do CRM</h2><label>Uma por linha</label><textarea id="tgList" rows="7">${S.tags.join("\n")}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="S.tags=document.getElementById('tgList').value.split('\\n').map(s=>s.trim()).filter(Boolean);save();closeModal();toast('Tags salvas');render()">Salvar tags</button>
+ <button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function newFunnel(){modal(`<h2>Novo funil</h2><label>Nome / objetivo</label><input id="nfName" placeholder="Ex.: Grupos e empresas">
+ <label>Etapas (uma por linha)</label><textarea id="nfStages" rows="5">Lead novo
+Conversando
+Proposta
+Fechado</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="saveFunnel()">Criar funil</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveFunnel(){const f={id:uid("f"),name:$("#nfName").value||"Novo funil",stages:$("#nfStages").value.split("\n").map(s=>s.trim()).filter(Boolean)};
+ S.funnels.push(f);funnelId=f.id;save();closeModal();render()}
+function editFunnel(){const f=S.funnels.find(x=>x.id===funnelId);
+ modal(`<h2>Editar funil</h2><label>Nome</label><input id="efName" value="${esc(f.name)}">
+ <label>Etapas (uma por linha)</label><textarea id="efStages" rows="7">${f.stages.join("\n")}</textarea>
+ <div class="row" style="margin-top:16px"><button class="btn gold" onclick="saveEditFunnel()">Salvar</button>
+ <button class="btn ghost" onclick="dupFunnel()">Duplicar</button>
+ <button class="btn danger" onclick="delFunnel()">Excluir funil</button>
+ <button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveEditFunnel(){const f=S.funnels.find(x=>x.id===funnelId);f.name=$("#efName").value;
+ f.stages=$("#efStages").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ S.leads.forEach(l=>{if(l.funnel===f.id&&l.stage>=f.stages.length)l.stage=f.stages.length-1});
+ save();closeModal();render()}
+function dupFunnel(){const f=S.funnels.find(x=>x.id===funnelId);const c={id:uid("f"),name:f.name+" (cópia)",stages:[...f.stages]};
+ S.funnels.push(c);funnelId=c.id;save();closeModal();render()}
+function delFunnel(){if(S.funnels.length<2){toast("Precisa de pelo menos um funil");return}
+ S.funnels=S.funnels.filter(x=>x.id!==funnelId);funnelId=S.funnels[0].id;save();closeModal();render()}
+/* ---------- RESERVA INTERNA ---------- */
+function vReserva(){head("Reserva","Reservas internas e página pública do cliente — sinal de "+S.settings.deposit+"%, segura "+S.settings.holdHours+"h, códigos PC-",
+ `<a class="btn gold" href="reserva.html" target="_blank" style="text-decoration:none">Abrir página pública reserva.html</a>`);
+ $("#view").innerHTML=`<div class="card"><h2>Reservas</h2><div class="scrollx"><table>
+ <tr><th>Código</th><th>Cliente</th><th>Barco/Van</th><th>Pacote</th><th>Dia/hora</th><th>Valor</th><th>Sinal ${S.settings.deposit}%</th><th>Status</th><th></th></tr>
+ ${S.sales.map(s=>`<tr><td><b>${esc(s.code)}</b></td><td>${esc(s.client)}</td><td>${esc(s.boat)}</td><td>${esc(s.pkg)}</td><td>${esc(s.date)} ${esc(s.time)}</td>
+ <td>${BRL(s.value)}</td><td>${BRL(s.value*S.settings.deposit/100)}</td>
+ <td><span class="chip ${s.status==="Confirmada"?"ok":"warn"}">${esc(s.status)}</span></td>
+ <td>${s.status!=="Confirmada"?`<button class="btn small gold" onclick="confirmSale('${s.id}')">Confirmar sinal</button>`:`<button class="btn small ghost" onclick="go('Voucher')">Voucher</button>`}</td></tr>`).join("")}
+ </table></div></div>
+ <div class="card" style="margin-top:16px"><h2>Como o cliente reserva</h2>
+ <p>O cliente <b>não entra neste sistema interno</b>. Ele abre a página pública <b>reserva.html</b> (link pra WhatsApp, Instagram e anúncio), escolhe barco/van, dia, horário livre, pessoas e extras, deixa nome e WhatsApp, o horário fica segurado por ${S.settings.holdHours}h com sinal de ${S.settings.deposit}% combinado no WhatsApp (sem pagamento real no teste) e ele recebe código <b>PC-</b>. Horário segurado aparece ocupado pros outros, sem mostrar nome/telefone de ninguém.</p></div>`}
+/* ---------- EQUIPE ---------- */
+const PERMS=["Hoje","Agenda","Barcos","Conversas","CRM","Reserva","Equipe","Financeiro","Voucher","Robô","Configurações"];
+function vEquipe(){head("Equipe","Cada pessoa recebe convite por e-mail pro login dela, limitado ao que o dono liberar — nem todo mundo vê tudo",
+ `<button class="btn gold" onclick="inviteMember()">+ Convidar pessoa</button>`);
+ $("#view").innerHTML=`<div class="grid g2">${S.team.map(u=>`<div class="card">
+ <div class="row"><span class="avatar">${initials(u.name)}</span><span><b>${esc(u.name)}</b><br><span class="mut small">${esc(u.email)} · ${esc(u.role)}</span></span>
+ <button class="btn small ghost" style="margin-left:auto" onclick="viewAs='${u.id}';page='Hoje';render();toast('Vendo como ${esc(u.name)} (simulado)')">Ver como essa pessoa</button></div>
+ <div style="margin-top:10px">${PERMS.map(p=>`<div class="perm"><span>${p}</span>
+ <label class="switch"><input type="checkbox" ${u.perms[p]?"checked":""} onchange="setPerm('${u.id}','${p}',this.checked)"><i></i></label></div>`).join("")}</div>
+ </div>`).join("")}</div>
+ ${viewAs?`<div class="card" style="margin-top:16px"><b>Você está vendo como ${esc((S.team.find(u=>u.id===viewAs)||{}).name||"")}</b> — menu limitado às permissões dela. <button class="btn small gold" onclick="viewAs=null;render()">Voltar a ver como dono</button></div>`:""}`}
+function setPerm(id,p,v){S.team.find(u=>u.id===id).perms[p]=v?1:0;save();nav();toast("Permissão atualizada")}
+function inviteMember(){modal(`<h2>Convidar pra equipe</h2><label>Nome</label><input id="imName">
+ <label>E-mail (recebe convite pra criar o login dela)</label><input id="imEmail" type="email">
+ <label>Cargo</label><select id="imRole"><option>Vendedora</option><option>Vendedor</option><option>Marinheiro</option><option>Gerente</option></select>
+ <p class="mut small">Entra com permissões básicas de vendas. Você ajusta tela por tela depois, aqui na Equipe. No teste nenhum e-mail real é enviado.</p>
+ <div class="row"><button class="btn gold" onclick="saveInvite()">Enviar convite (teste)</button><button class="btn ghost" onclick="closeModal()">Cancelar</button></div>`)}
+function saveInvite(){const perms={};PERMS.forEach(p=>perms[p]=["Hoje","Agenda","Barcos","Conversas","CRM","Reserva","Voucher"].includes(p)?1:0);
+ S.team.push({id:uid("t"),name:$("#imName").value||"Nova pessoa",email:$("#imEmail").value,role:$("#imRole").value,perms});
+ save();closeModal();toast("Convite registrado (teste)");render()}
+/* ---------- FINANCEIRO ---------- */
+function vFinanceiro(){head("Financeiro","Vendedor, comissão dele, qual foi a venda e quanto ficou de lucro pra empresa — total no fim",
+ `<button class="btn ghost" onclick="window.print()">Imprimir</button>`);
+ const sellers=["Todas",...new Set(S.sales.map(s=>s.seller))];
+ const conf=S.sales.filter(s=>s.status==="Confirmada"&&(finFilter==="Todas"||s.seller===finFilter));
+ const calc=s=>{const com=s.value*s.commissionPct/100;return{com,profit:s.value-com-(+s.costs||0)-(+s.taxes||0)}};
+ const T=conf.reduce((a,s)=>{const c=calc(s);a.v+=s.value;a.com+=c.com;a.cost+=(+s.costs||0)+(+s.taxes||0);a.profit+=c.profit;return a},{v:0,com:0,cost:0,profit:0});
+ const bySeller={};S.sales.filter(s=>s.status==="Confirmada").forEach(s=>{const c=calc(s);bySeller[s.seller]=bySeller[s.seller]||{v:0,com:0,profit:0,n:0};
+  bySeller[s.seller].v+=s.value;bySeller[s.seller].com+=c.com;bySeller[s.seller].profit+=c.profit;bySeller[s.seller].n++});
+ $("#view").innerHTML=`
+ <div class="grid g4">
+  <div class="card kpi"><div class="l">Vendido (confirmado)</div><div class="n">${BRL(T.v)}</div></div>
+  <div class="card kpi"><div class="l">Comissões dos vendedores</div><div class="n">${BRL(T.com)}</div></div>
+  <div class="card kpi"><div class="l">Custos + impostos/taxas</div><div class="n">${BRL(T.cost)}</div></div>
+  <div class="card kpi"><div class="l">Lucro pra empresa</div><div class="n" style="color:var(--ok)">${BRL(T.profit)}</div></div>
+ </div>
+ <div class="card" style="margin-top:16px"><h2>Resumo por vendedor</h2><div class="scrollx"><table>
+ <tr><th>Vendedor</th><th>Vendas</th><th>Vendido</th><th>Comissão dele</th><th>Lucro pra empresa</th></tr>
+ ${Object.entries(bySeller).map(([n,x])=>`<tr><td><b>${esc(n)}</b></td><td>${x.n}</td><td>${BRL(x.v)}</td><td>${BRL(x.com)}</td><td><b>${BRL(x.profit)}</b></td></tr>`).join("")}
+ </table></div></div>
+ <div class="card" style="margin-top:16px"><div class="row spread"><h2>Venda por venda</h2>
+ <span class="row"><label style="margin:0">Filtrar vendedor</label><select style="width:170px" onchange="finFilter=this.value;render()">
+ ${sellers.map(n=>`<option ${finFilter===n?"selected":""}>${esc(n)}</option>`).join("")}</select></span></div>
+ <p class="mut small">Conta: valor da venda − comissão do vendedor − custos da venda − impostos/taxas = lucro pra empresa. Troque vendedor, comissão % e custos que recalcula na hora. Pré-reserva só entra nos totais depois que o sinal confirma.</p>
+ <div class="scrollx"><table>
+ <tr><th>Venda</th><th>Vendedor</th><th>Valor</th><th>Comissão %</th><th>Comissão R$</th><th>Custos</th><th>Impostos/taxas</th><th>Lucro empresa</th></tr>
+ ${S.sales.filter(s=>finFilter==="Todas"||s.seller===finFilter).map(s=>{const c=calc(s);const pre=s.status!=="Confirmada";return `<tr style="${pre?"opacity:.55":""}">
+  <td><b>${esc(s.code)}</b> ${esc(s.client)}<br><span class="mut small">${esc(s.boat)} · ${esc(s.pkg)} · ${esc(s.date)} ${esc(s.time)} · veio de ${esc(s.source)}${pre?" · PRÉ-RESERVA (fora dos totais)":""}</span></td>
+  <td><select onchange="setSale('${s.id}','seller',this.value)">${[...new Set(S.sales.map(x=>x.seller))].map(n=>`<option ${s.seller===n?"selected":""}>${esc(n)}</option>`).join("")}</select></td>
+  <td>${BRL(s.value)}</td>
+  <td><input type="number" step="0.5" value="${s.commissionPct}" onchange="setSale('${s.id}','commissionPct',+this.value)"></td>
+  <td>${BRL(c.com)}</td>
+  <td><input type="number" value="${s.costs}" onchange="setSale('${s.id}','costs',+this.value)"></td>
+  <td><input type="number" value="${s.taxes}" onchange="setSale('${s.id}','taxes',+this.value)"></td>
+  <td><b>${BRL(c.profit)}</b></td></tr>`}).join("")}
+ <tr class="total"><td>TOTAL (confirmadas${finFilter!=="Todas"?" · "+esc(finFilter):""})</td><td></td><td>${BRL(T.v)}</td><td></td><td>${BRL(T.com)}</td><td colspan="2">${BRL(T.cost)}</td><td>${BRL(T.profit)}</td></tr>
+ </table></div></div>`}
+function setSale(id,k,v){S.sales.find(s=>s.id===id)[k]=v;save();render();toast("Financeiro recalculado")}
+/* ---------- VOUCHER / LEMBRETES ---------- */
+let voucherSale=null;
+function vVoucher(){const conf=S.sales.filter(s=>s.status==="Confirmada");
+ if(!voucherSale||!conf.find(s=>s.id===voucherSale))voucherSale=(conf[0]||{}).id;
+ const s=S.sales.find(x=>x.id===voucherSale);
+ head("Voucher e lembretes","Voucher do cliente, lembretes de embarque/avaliação e aviso de mar ruim",
+ `<button class="btn gold" onclick="window.print()">Imprimir voucher</button>`);
+ $("#view").innerHTML=`<div class="grid g2"><div>
+ <label>Escolher venda confirmada</label><select onchange="voucherSale=this.value;render()">
+ ${conf.map(x=>`<option value="${x.id}" ${x.id===voucherSale?"selected":""}>${esc(x.code)} — ${esc(x.client)}</option>`).join("")}</select>
+ ${s?`<div class="voucher" style="margin-top:16px"><div class="logo" style="font-size:20px">BORDO<b>CRM</b></div>
+ <div class="agency">${esc(S.settings.agency)}</div><h2>Voucher de embarque</h2>
+ <p><b>Código:</b> ${esc(s.code)}<br><b>Cliente:</b> ${esc(s.client)}<br><b>Barco/Van:</b> ${esc(s.boat)}<br>
+ <b>Pacote:</b> ${esc(s.pkg)}<br><b>Data/hora:</b> ${esc(s.date)} às ${esc(s.time)}<br>
+ <b>Valor:</b> ${BRL(s.value)} · <b>Sinal (${S.settings.deposit}%):</b> ${BRL(s.value*S.settings.deposit/100)}<br>
+ <b>Vendido por:</b> ${esc(s.seller)}</p>
+ <p class="mut small">Chegue 20 minutos antes na marina. Se o mar estiver ruim, a equipe avisa e remarca sem custo.</p></div>`:""}
+ </div><div class="card"><h2>Lembretes</h2><div class="list">
+ ${S.reminders.map(r=>`<div><span style="${r.done?"text-decoration:line-through;opacity:.6":""}"><b>${esc(r.when)}</b><br>${esc(r.text)}</span>
+ <button class="btn small ${r.done?"ghost":"gold"}" onclick="toggleReminder('${r.id}')">${r.done?"Reabrir":"Feito"}</button></div>`).join("")}
+ </div><label>Novo lembrete</label><input id="rmText" placeholder="Ex.: Avisar cliente do embarque">
+ <button class="btn small" style="margin-top:10px" onclick="addReminder()">Adicionar</button>
+ <h3 style="margin-top:20px">Mar ruim</h3><p class="mut small">Se a previsão virar, marque o evento na Agenda como manutenção/remarcação e avise os clientes do dia pelo WhatsApp — o robô Marina pode disparar o aviso quando os canais reais estiverem ligados.</p>
+ </div></div>`}
+function toggleReminder(id){const r=S.reminders.find(x=>x.id===id);r.done=!r.done;save();render()}
+function addReminder(){const v=$("#rmText").value.trim();if(!v)return;S.reminders.push({id:uid("r"),when:"Hoje",text:v,done:false});save();render()}
+/* ---------- ROBÔ MARINA ---------- */
+let robotMsgs=[["in","Oi! Sou a Marina, da Passeios.com. Me diz o dia, quantas pessoas e o que você procura que eu cotizo pela agenda real da frota."]];
+function vRobo(){head("Robô "+S.settings.robotName,"Cota pela agenda real, pré-reserva com sinal de "+S.settings.deposit+"% segurando "+S.settings.holdHours+"h e passa lead quente pra vendedora — simulado, sem API real ligada",
+ `<span class="chip ${S.settings.robot?"ok":"bad"}">${S.settings.robot?"Robô ligado (teste)":"Robô desligado"}</span>`);
+ $("#view").innerHTML=`<div class="grid g2"><div class="card"><h2>Testar a ${esc(S.settings.robotName)}</h2>
+ <div class="msgs" style="min-height:300px">${robotMsgs.map(m=>`<div class="msg ${m[0]==="out"?"me":""}">${esc(m[1])}</div>`).join("")}</div>
+ <div class="sendbar"><input id="rbInput" placeholder="Ex.: sábado, 10 pessoas, pôr do sol" onkeydown="if(event.key==='Enter')robotSend()">
+ <button class="btn gold" onclick="robotSend()">Enviar</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn small ghost" onclick="robotAsk('sábado 10 pessoas pôr do sol')">Exemplo: pôr do sol</button>
+ <button class="btn small ghost" onclick="robotAsk('translado van 12 pessoas ida')">Exemplo: van</button>
+ <button class="btn small ghost" onclick="robotAsk('quero fechar')">Exemplo: fechar</button></div></div>
+ <div class="card"><h2>Como ela trabalha</h2><div class="list">
+ <div><span>1. Pergunta dia, pessoas e tipo de passeio</span></div>
+ <div><span>2. Consulta a agenda real da frota (sem inventar horário)</span></div>
+ <div><span>3. Cota com os pacotes cadastrados em Barcos</span></div>
+ <div><span>4. Pré-reserva: segura ${S.settings.holdHours}h, sinal de ${S.settings.deposit}%</span></div>
+ <div><span>5. Lead quente passa pra vendedora no CRM/Conversas</span></div>
+ <div><span>6. Depois: voucher, lembrete e aviso de mar ruim</span></div></div>
+ <p class="mut small">No sistema real ela usa a API do Muse (tokens pagos pelo dono). Aqui é simulação local, nenhuma chave vai no pacote.</p></div></div>`}
+function robotAsk(t){$("#rbInput").value=t;robotSend()}
+function robotSend(){const v=$("#rbInput").value.trim();if(!v)return;robotMsgs.push(["out",v]);
+ const t=v.toLowerCase();let r;
+ if(t.includes("van")||t.includes("translado")){const van=S.boats.find(b=>b.type==="Van");
+  r=`Temos a ${van.name} pra até ${van.cap} pessoas: ida ${BRL(250)}, volta ${BRL(250)} ou dia inteiro ${BRL(800)}. Quer que eu segure um horário por ${S.settings.holdHours}h com sinal de ${S.settings.deposit}%?`;}
+ else if(t.includes("fechar")||t.includes("quero")&&t.includes("reserv")){r=`Perfeito! Segurei o horário por ${S.settings.holdHours}h (código PC- em teste). Pra confirmar é o sinal de ${S.settings.deposit}% — já passei você pra uma vendedora finalizar no WhatsApp.`;}
+ else{const m=t.match(/(\d+)\s*pessoas/);const n=m?+m[1]:8;
+  const fit=S.boats.filter(b=>b.status==="Ativa"&&b.type==="Lancha"&&b.cap>=n);
+  r=fit.length?`Pra ${n} pessoas cabe na ${fit[0].name} (até ${fit[0].cap}). Pacotes: ${fit[0].pkgs.map(p=>p[0]+" "+BRL(p[1])).join(" · ")}. Quer que eu segure o horário por ${S.settings.holdHours}h com sinal de ${S.settings.deposit}%?`
+  :`Pra ${n} pessoas vou chamar uma vendedora pra montar a melhor opção na frota. Já passei seu contato pra ela.`;}
+ robotMsgs.push(["in",r]);render()}
+/* ---------- CONFIGURAÇÕES ---------- */
+function vConfig(){const st=S.settings;
+ head("Configurações","Agência, tema dia/noite, reserva, comissão, tags, canais e robô — tudo salva neste navegador");
+ $("#view").innerHTML=`<div class="grid g2">
+ <div class="card"><h2>Agência</h2>
+ <label>Nome da agência</label><input id="cfAgency" value="${esc(st.agency)}">
+ <label>Instagram</label><input id="cfInsta" value="${esc(st.instagram)}">
+ <label>WhatsApp da agência (pra página pública)</label><input id="cfWhats" value="${esc(st.whatsapp)}" placeholder="Ex.: 5524999990000">
+ <h2 style="margin-top:20px">Tema</h2><div class="tabs">
+ ${[["claro","☀ Claro"],["escuro","🌙 Escuro"],["auto","◐ Automático"]].map(([v,l])=>`<button class="${st.theme===v?"on":""}" onclick="setTheme('${v}')">${l}</button>`).join("")}</div>
+ </div>
+ <div class="card"><h2>Reserva e financeiro</h2>
+ <div class="grid g2"><div><label>Sinal %</label><input type="number" id="cfDeposit" value="${st.deposit}"></div>
+ <div><label>Segura horário (horas)</label><input type="number" id="cfHold" value="${st.holdHours}"></div></div>
+ <label>Comissão padrão do vendedor %</label><input type="number" id="cfCommission" value="${st.commission}">
+ <h2 style="margin-top:20px">Robô</h2>
+ <div class="perm"><span>Robô ${esc(st.robotName)} respondendo (teste)</span>
+ <label class="switch"><input type="checkbox" ${st.robot?"checked":""} onchange="S.settings.robot=this.checked;save();toast('Robô '+(this.checked?'ligado':'desligado'))"><i></i></label></div>
+ <label>Nome do robô</label><input id="cfRobot" value="${esc(st.robotName)}">
+ </div>
+ <div class="card"><h2>CRM e tags</h2><p class="mut small">Tags atuais: ${S.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join(" ")}</p>
+ <button class="btn ghost" onclick="editTags()">Editar tags</button>
+ <h2 style="margin-top:20px">Canais (multi-cliente)</h2><div class="list">
+ <div><span><b>WhatsApp</b><br><span class="mut small">Via QR (UazAPI/Orkesio, não oficial) — referência ~R$ 38/mês até 2 números</span></span><span class="chip warn">Desligado (teste)</span></div>
+ <div><span><b>Instagram</b><br><span class="mut small">Via parceiro oficial Meta (Datafy) — referência ~R$ 49,90/mês por conta</span></span><span class="chip warn">Desligado (teste)</span></div>
+ <div><span><b>Robô Muse API</b><br><span class="mut small">Tokens pagos pelo dono, chave nunca vai no código</span></span><span class="chip warn">Desligado (teste)</span></div>
+ <div><span><b>Pix / pagamento</b><br><span class="mut small">Sinal combinado no WhatsApp por enquanto</span></span><span class="chip warn">Desligado (teste)</span></div>
+ </div><p class="mut small">Referência total dos canais: R$ 87,90/mês por agência. Cada agência conecta os próprios canais; a parte técnica fica escondida aqui.</p></div>
+ <div class="card"><h2>Dados</h2>
+ <p class="mut small">Tudo que você edita salva no navegador (localStorage). Pra voltar aos dados de exemplo:</p>
+ <button class="btn danger" onclick="if(confirm('Apagar suas edições e voltar ao exemplo?')){localStorage.removeItem('bordocrm_v1');location.reload()}">Restaurar dados de exemplo</button>
+ <p class="mut small" style="margin-top:14px">BordoCRM é nome provisório, fácil de trocar. Marca/domínio ainda não checados.</p></div>
+ </div>
+ <button class="btn gold" style="margin-top:18px" onclick="saveConfig()">Salvar configurações</button>`}
+function setTheme(t){S.settings.theme=t;save();applyTheme();render();toast("Tema: "+t)}
+function saveConfig(){Object.assign(S.settings,{agency:$("#cfAgency").value,instagram:$("#cfInsta").value,whatsapp:$("#cfWhats").value,
+ deposit:+$("#cfDeposit").value||30,holdHours:+$("#cfHold").value||2,commission:+$("#cfCommission").value||10,robotName:$("#cfRobot").value||"Marina"});
+ save();toast("Configurações salvas");render()}
+/* ---------- MODAL / RENDER ---------- */
+function modal(html){$("#overlay").innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`}
+function closeModal(){$("#overlay").innerHTML=""}
+const VIEWS={Hoje:vHoje,Agenda:vAgenda,Barcos:vBarcos,Conversas:vConversas,CRM:vCRM,Reserva:vReserva,Equipe:vEquipe,Financeiro:vFinanceiro,Voucher:vVoucher,"Robô":vRobo,"Configurações":vConfig};
+function render(){applyTheme();nav();if(!allowed(page))page="Hoje";(VIEWS[page]||vHoje)()}
+render();
+</script>
+</body></html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900"><rect width="2400" height="900" fill="#0C1E2C"/>
+<line x1="1110" y1="175" x2="1178" y2="175" stroke="#877448" stroke-width="3"/>
+<line x1="1222" y1="175" x2="1290" y2="175" stroke="#877448" stroke-width="3"/>
+<polygon points="1200,166 1209,175 1200,184 1191,175" fill="#E8543A"/>
+<text x="1160" y="475" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="262" font-weight="600" letter-spacing="34" fill="#FBF7F1">BORDO</text>
+<text x="1765" y="380" font-family="'Instrument Sans', Arial, sans-serif" font-size="74" font-weight="600" letter-spacing="14" fill="#877448">CRM</text>
+<line x1="870" y1="580" x2="1530" y2="580" stroke="#877448" stroke-width="2"/>
+<text x="1200" y="668" text-anchor="middle" font-family="'Instrument Sans', Arial, sans-serif" font-size="40" font-weight="500" letter-spacing="11" fill="#A8B2B4">DO PRIMEIRO OI ATÉ EMBARCAR</text></svg>

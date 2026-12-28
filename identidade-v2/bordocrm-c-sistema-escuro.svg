@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" width="2400" height="900"><rect width="2400" height="900" fill="#0C1E2C"/>
+<rect x="330" y="255" width="380" height="380" rx="84" fill="#FBF7F1"/>
+<polyline points="421,354 543,445 421,536" fill="none" stroke="#0C1E2C" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+<polyline points="512,354 634,445 512,536" fill="none" stroke="#0F766E" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="634" cy="339" r="27" fill="#E8543A"/>
+<text x="820" y="490" font-family="'Instrument Sans', Arial, sans-serif" font-size="185" font-weight="700" fill="#FBF7F1">Bordo<tspan fill="#0F766E">CRM</tspan></text>
+<text x="828" y="590" font-family="'Instrument Sans', Arial, sans-serif" font-size="44" font-weight="500" fill="#A8B2B4">Do primeiro oi até embarcar.</text></svg>
