@@ -1,0 +1,8 @@
+{
+  "description": "Sistema profissional para agência de passeios de lancha em Angra dos Reis: agenda da frota, barcos, CRM com vários funis, conversas WhatsApp (UazAPI) e Instagram (Datafy) simuladas com conexão fácil, equipe com convite por e-mail e permissões por pessoa, robô atendente, financeiro, reserva do cliente, voucher e configurações com modo dia e noite.",
+  "entry": "client/dist/index.html",
+  "name": "BordoCRM",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "flowcrm-nautico"
+}
